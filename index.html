@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Kauã Ináco Coimbra</title>
+    <style>
+        /*ESTILO GERAL*/
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            transition: 3.1s;
+        }
+
+        /*TEMA CLARO/ESCURO*/
+        :root {
+            --bg: #ffffff;
+            --text: #111111;
+            --menu: #333333;
+        }
+        .dark {
+            --bg: #111111;
+            --text: #f0f0f0;
+            --menu: #222222;
+        }
+
+        /*MENU FIXO*/
+        header {
+            width: 100%;
+            background: var(--menu);
+            padding: 0px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        /*COR LINKS MENU*/
+        nav a {
+            color: rgb(255, 255, 255);
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        /*SUBLINHA OS LIMKS*/
+        nav a:hover {
+            text-decoration: underline;
+        }
+        /*COR DO BOTAO DE CLARO/ESCURO*/
+        button#temaBtn {
+            background: rgb(3, 92, 0);
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        /*SEÇÕES*/
+        section {
+            padding: 100px 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+        /*DIVISÃO TOPICOS*/
+        h2 {
+            margin-top: 100;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 5px;
+        }
+
+        /*FORMULÁRIO CONTATO*/
+        form {
+            display: flex;
+            flex-direction: column;
+            max-width: 500px;
+        }
+        /*CAIXA CONTATO*/
+        input, textarea {
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 5px solid #000000;
+            border-radius: 5px;
+        }
+        /*CAIXA ENVIAR*/
+        input[type="submit"] {
+            background: rgb(3, 92, 0);
+            color: rgb(255, 255, 255);
+            cursor: pointer;
+        }
+        
+        input[type="submit"]:hover {
+            background: #005fcc;
+        }
+    </style>
+</head>
+<body>
+    <!--MENU-->
+    <header>
+        <nav>
+            <a href="#sobre">Sobre mim</a>
+            <a href="#formacao">Formação</a>
+            <a href="#portfolio">Portfólio</a>
+            <a href="#contato">Contato</a>
+        </nav>
+
+        <!-- BOTÃO TEMA CLARO/ESCURO -->
+        <button id="temaBtn">🌙 Modo Escuro</button>
+    </header>
+
+    <!--SEÇÃO SOBRE MIM-->
+    <section id="sobre">
+        <h2>Sobre mim</h2>
+        <p>
+           Me chamo Kauã, tenho 21 anos e sou trabalhador rural polivalente há 3 anos na área da avicultura. Gosto de sistemas em geral, seja tecnológicos ou do meio natural.
+        </p>
+        <p>Hobbies: música, treino, programação, arte e explorar novas ideias.</p>
+    </section>
+
+    <!--SEÇÃO FORMAÇÃO-->
+    <section id="formacao">
+        <h2>Formação</h2>
+        <ul>
+            <li>Ensino médio completo</li>
+            <li>Cursando ciências da computação - UNINTER</li>
+            <li>Idiomas: português (nativo), inglês básico/intermediário, alemão básico</li>
+        </ul>
+    </section>
+
+    <!--SEÇÃO PORTFÓLIO-->
+    <section id="portfolio">
+        <h2>Portfólio</h2>
+        <p>Aqui estão alguns dos meus trabalhos:</p>
+
+        <ul>
+        
+        </ul>
+    </section>
+
+    <!--SEÇÃO CONTATO COM VALIDAÇÃO EM JAVASCRIPT-->
+    <section id="contato">
+        <h2>Contato</h2>
+
+        <form id="formContato">
+            <input type="text" id="nome" placeholder="Seu nome">
+            <input type="email" id="email" placeholder="Seu email">
+            <textarea id="mensagem" rows="5" placeholder="Mensagem"></textarea>
+            <input type="submit" value="Enviar">
+        </form>
+
+        <p id="statusMsg"></p>
+    </section>
+
+    <script>
+        /*TEMA CLARO/ESCURO*/
+        const btn = document.getElementById("temaBtn");
+
+        btn.onclick = function () {
+            document.body.classList.toggle("dark");
+
+            if (document.body.classList.contains("dark")) {
+                btn.textContent = "☀️ Modo Claro";
+            } else {
+                btn.textContent = "🌙 Modo Escuro";
+            }
+        }
+
+        /*VALIDAÇÃO DO FORMULÁRIO*/
+        const form = document.getElementById("formContato");
+        const statusMsg = document.getElementById("statusMsg");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault(); // Evita o envio real
+
+            let nome = document.getElementById("nome").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let mensagem = document.getElementById("mensagem").value.trim();
+
+            // Validação simples
+            if (nome === "" || email === "" || mensagem === "") {
+                alert("Por favor, preencha todos os campos!");
+                return;
+            }
+
+            // Validação de email
+            if (!email.includes("@") || !email.includes(".")) {
+                alert("Digite um e-mail válido!");
+                return;
+            }
+
+            // Se passou na validação:
+            alert("Mensagem enviada com sucesso!");
+
+            // Limpar os campos
+            form.reset();
+        });
+    </script>
+</body>
+</html>
